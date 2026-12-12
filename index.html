@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design your UPPIES | MelBry.co</title>
+<meta name="claude:search" content="A product customiser for the UPPIES tilted, elevated pet bowl stand. Shoppers type a pet name, pick a font, fruit-named colours, bowl size and height, and spin a live 3D model of the stand. Warm peach page with chunky cartoon lettering, like a build-your-own product configurator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pattaya&family=Cherry+Bomb+One&family=Pacifico&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffd699;        /* MelBry logo peach */
+    --ink:#5a2323;       /* maroon from the UPPIES logo shadow */
+    --accent:#f7a23b;    /* UPPIES logo orange */
+    --card:#fff7ea;
+    --line:#e9c58c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(34px,6vw,56px);margin:0;color:var(--accent);
+     text-shadow:3px 3px 0 var(--ink);letter-spacing:1px;line-height:1}
+  .sub{margin:6px 0 18px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}.stage{position:static!important}}
+  .stage{position:sticky;top:12px;background:var(--card);border-radius:24px;padding:12px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .stage svg{width:100%;height:auto;display:block}
+  .stage svg[hidden]{display:none}
+  #viewer3d{position:relative;width:100%;aspect-ratio:1/0.9;border-radius:16px;overflow:hidden;cursor:grab;touch-action:pan-y;
+            background:radial-gradient(ellipse at 50% 70%,#fff 0%,var(--card) 70%)}
+  #viewer3d canvas{width:100%!important;height:100%!important;display:block}
+  #viewer3d.off{display:none}
+  .spin-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.85);border:2px solid var(--line);
+             border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800;pointer-events:none;transition:opacity .4s}
+  #viewer3d.touched .spin-hint{opacity:0}
+  .viewbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:8px;font-weight:800;font-size:14px}
+  .viewbar[hidden]{display:none}
+  .btn2.small{padding:5px 12px;font-size:13px}
+  .tog{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .tog input{accent-color:var(--ink);width:18px;height:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px;font-size:13px;font-weight:700}
+  .chips span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 10px}
+  .panel{display:flex;flex-direction:column;gap:14px}
+  .step{background:var(--card);border-radius:20px;padding:14px 16px;border:3px solid var(--ink)}
+  .step h2{font-family:"Lilita One",sans-serif;font-weight:400;font-size:20px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+  .step h2 .n{background:var(--accent);color:#fff;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;font-size:15px}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{cursor:pointer;border:3px solid transparent;border-radius:16px;padding:4px 4px 6px;background:none;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px}
+  .sw i{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:block}
+  .sw small{font-weight:800;font-size:12px}
+  .sw[aria-pressed=true]{border-color:var(--ink);background:#fff}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-weight:800;color:var(--ink)}
+  .pill[aria-pressed=true]{background:var(--ink);color:#fff}
+  .pill.font{font-weight:400;font-size:18px;padding:5px 14px}
+  input[type=text]{width:100%;font:inherit;font-size:18px;font-weight:700;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+  .hint{font-size:13px;margin:8px 0 0;opacity:.85}
+  .note{background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;margin-top:10px;display:none}
+  .note.show{display:block}
+  .note a{color:var(--ink);font-weight:800}
+  .buy{background:var(--ink);color:#fff;border-radius:20px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  .price{font-family:"Lilita One",sans-serif;font-size:28px}
+  .price s{opacity:.6;font-size:18px;margin-left:6px}
+  .cta{cursor:pointer;background:var(--accent);color:var(--ink);border:3px solid #fff;border-radius:99px;padding:12px 22px;font:inherit;font-weight:800;font-size:17px}
+  .ph{background:#ffef9e;border-radius:6px;padding:0 4px;font-size:12px;font-weight:800}
+  dialog{border:3px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);max-width:460px;width:calc(100% - 24px);padding:20px}
+  dialog::backdrop{background:rgba(90,35,35,.45)}
+  dialog h3{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;margin:0 0 6px}
+  dialog ol{padding-left:20px;margin:8px 0}
+  dialog table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+  dialog td{padding:5px 4px;border-bottom:1px dashed var(--line)}
+  dialog td:first-child{opacity:.75}
+  dialog td:last-child{font-weight:800}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn2{cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;text-decoration:none}
+  .btn2.primary{background:var(--accent)}
+  footer{margin-top:18px;font-size:13px;text-align:center;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design your UPPIES</h1>
+  <p class="sub">Tilted · Elevated · Customisable. Built to fit your pet, not the other way around!</p>
+
+  <div class="grid">
+    <div class="stage">
+      <div id="viewer3d" aria-label="3D preview of your UPPIES. Drag to spin."><span class="spin-hint">Drag to spin</span></div>
+      <svg id="art" viewBox="0 0 520 470" role="img" aria-label="Preview of your UPPIES bowl stand" hidden></svg>
+      <div class="viewbar" id="viewbar" hidden>
+        <button class="btn2 small" id="resetView" type="button">Reset view</button>
+        <label class="tog"><input type="checkbox" id="bowlToggle" checked> Show a bowl</label>
+        <label class="tog"><input type="checkbox" id="sizeToggle"> Show sizes</label>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="panel">
+      <section class="step">
+        <h2><span class="n">1</span>Who's eating?</h2>
+        <input type="text" id="petName" maxlength="12" placeholder="Your pet's name" autocomplete="off">
+        <p class="hint">Up to <b id="maxLen">12</b> letters. <span class="ph">PLACEHOLDER: confirm max length</span></p>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">2</span>Pick a font</h2>
+        <div class="pills" id="fonts"></div>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">3</span>Name plate colour</h2>
+        <div class="swatches" id="plateColours"></div>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">4</span>Bowl plate colour</h2>
+        <div class="swatches" id="bowlColours"></div>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">5</span>Leg colour</h2>
+        <div class="swatches" id="legColours"></div>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">6</span>Bowl size</h2>
+        <div class="pills" id="bowlSizes"></div>
+        <p class="hint">This is the hole size: measure across your bowl just under its rim.</p>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">7</span>Height</h2>
+        <div class="pills" id="heights"></div>
+        <p class="hint">Total height from the floor, measured at the front. Legs are 1cm shorter than this.</p>
+        <div class="note" id="customNote">
+          Need a size we don't list? Please DM us on Instagram <a href="https://www.instagram.com/melbry.co/" target="_blank" rel="noopener">@melbry.co</a> before ordering, and we'll sort it out with you.
+          Unsure? The <a href="https://melbry.co/product/uppies-measuring-tool" target="_blank" rel="noopener">Measuring ToolKit</a> helps you get it exact.
+        </div>
+      </section>
+
+      <div class="buy">
+        <div class="price" id="price"></div>
+        <button class="cta" id="orderBtn">Order my UPPIES</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>3D printed to order in Singapore by MelBry.co · Colours on screen are approximate.</footer>
+</div>
+
+<dialog id="orderDlg">
+  <h3>Your UPPIES is ready!</h3>
+  <p style="margin:0">The shop page opens in a new tab, so this list stays here. Pick these exact options there, then add to cart:</p>
+  <table id="summary"></table>
+  <div class="row">
+    <a class="btn2 primary" id="goShop" target="_blank" rel="noopener">Open the UPPIES page in a new tab</a>
+    <button class="btn2" id="copyBtn">Copy my picks</button>
+    <button class="btn2" id="closeDlg">Keep designing</button>
+  </div>
+  <p class="hint">Your design is also saved in this page's link, so you can share it or come back to it.</p>
+</dialog>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module" src="./viewer3d.js" onerror="window.dispatchEvent(new Event('uppies3d-failed'))"></script>
+<script>
+/* ======================================================================
+   CONFIG: option names and values copied from the live HitPay product
+   (melbry.co/product/uppies-pet-bowl-stand, 12 Dec 2026), so customers
+   pick the exact same words on the shop page.
+   Hex colours are APPROXIMATE PLACEHOLDERS: replace with your filament
+   colours (e.g. from Bambu Lab's colour codes) once confirmed.
+   ====================================================================== */
+const CONFIG = window.UPPIES_CONFIG = {
+  productUrl: "https://melbry.co/product/uppies-pet-bowl-stand",
+  price: 45, priceBefore: 55, currency: "SGD",
+  maxNameLength: 12,                         // PLACEHOLDER
+  fonts: [                                   // HitPay "Font"
+    { name: "Lilita One", css: "'Lilita One'" },
+    { name: "Pattaya",    css: "'Pattaya'" },
+    { name: "Cherry",     css: "'Cherry Bomb One'" },   // confirmed from the 3MF
+    { name: "Pacifico",   css: "'Pacifico'" },
+  ],
+  fruitColours: [                            // HitPay "Name Plate Colour" + "Bowl Plate Colour"
+    { name: "Honeydew",   hex: "#a5c94b" },  // PLACEHOLDER hex
+    { name: "Canteloupe", label: "Cantaloupe", hex: "#f58a1f" }, // shop spells it "Canteloupe"
+    { name: "Blueberry",  hex: "#a3d8e1" },  // Bambu PLA Matte Ice Blue, from the 3MF
+    { name: "Strawberry", hex: "#f4a6bb" },  // PLACEHOLDER hex
+  ],
+  legColours: [                              // HitPay "Leg Colour"
+    { name: "Pure White",  hex: "#f7f7f4" },
+    { name: "Off White",   hex: "#ece3cf" },
+    { name: "Latte Brown", hex: "#c49a6c" },
+  ],
+  bowlSizes: [                               // HitPay "Bowl Size"
+    { name: "11cm", cm: 11 }, { name: "12cm", cm: 12 }, { name: "13cm", cm: 13 }, { name: "14cm", cm: 14 },
+    { name: "Need to Customise!", label: "Other size", cm: 12.5, custom: true },
+  ],
+  heights: [                                 // HitPay "Leg Height"
+    { name: "8cm Total Height (7cm legs)",    label: "8cm",  cm: 8 },
+    { name: "10cm Total Height (9 cm legs)",  label: "10cm", cm: 10 },
+    { name: "12cm Total Height (11 cm legs)", label: "12cm", cm: 12 },
+    { name: "14cm Total Height (13cm legs)",  label: "14cm", cm: 14 },
+    { name: "Need to customise!", label: "Other height", cm: 11, custom: true },
+  ],
+  instagramQuestion: "If you can't find the measurement you need, PLEASE CONTACT US ON INSTAGRAM FIRST.",
+  // Stand geometry (cm), from the measurements photo
+  plate: { size: 19, thick: 1, tiltDeg: 15, backboard: 4 },
+  namePlate: { w: 12.8, h: 2.8 },            // white label on the name plate (from the 3MF)
+};
+
+/* ---------- state (also kept in the URL hash for sharing) ---------- */
+const state = { name: "Melon", font: 0, plate: 3, bowl: 1, leg: 0, size: 1, height: 1 };
+function loadHash(){
+  try{
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (p.has("n")) state.name = p.get("n").slice(0, CONFIG.maxNameLength);
+    for (const k of ["font","plate","bowl","leg","size","height"]) if (p.has(k)) {
+      const v = parseInt(p.get(k), 10); if (!isNaN(v) && v >= 0) state[k] = v;
+    }
+  }catch(e){}
+}
+function saveHash(){
+  const p = new URLSearchParams({ n: state.name, font: state.font, plate: state.plate, bowl: state.bowl, leg: state.leg, size: state.size, height: state.height });
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+/* ---------- colour helpers ---------- */
+function shade(hex, f){ // f<0 darker, f>0 lighter
+  const n = parseInt(hex.slice(1), 16); let r = n>>16, g = (n>>8)&255, b = n&255;
+  const t = f < 0 ? 0 : 255, a = Math.abs(f);
+  r = Math.round(r + (t - r)*a); g = Math.round(g + (t - g)*a); b = Math.round(b + (t - b)*a);
+  return "#" + ((1<<24) + (r<<16) + (g<<8) + b).toString(16).slice(1);
+}
+function inkFor(hex){ const n=parseInt(hex.slice(1),16); const l=(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255)); return l>150?"#1d1d1d":"#ffffff"; }
+
+/* ---------- drawing: simple oblique projection, units in cm ---------- */
+const K = 12.5, ANG = 32*Math.PI/180, DEP = 0.6, OX = 95, OY = 440;
+const P = (x, y, z) => [OX + x*K + z*K*DEP*Math.cos(ANG), OY - y*K - z*K*DEP*Math.sin(ANG)];
+const pts = arr => arr.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+const poly = (arr, fill, extra="") => `<polygon points="${pts(arr)}" fill="${fill}" stroke="#3b1a1a" stroke-width="1.6" stroke-linejoin="round" ${extra}/>`;
+const pathD = arr => "M" + arr.map(p => p.map(v => v.toFixed(1)).join(",")).join("L") + "Z";
+
+function draw(){
+  const g = CONFIG.plate, tilt = g.tiltDeg*Math.PI/180;
+  const D = g.size*Math.cos(tilt), rise = g.size*Math.sin(tilt);
+  const H = CONFIG.heights[state.height].cm;      // total height at the front
+  const legH = H - g.thick;                        // leg height at the front
+  const bowlHex = CONFIG.fruitColours[state.bowl].hex;
+  const npHex = CONFIG.fruitColours[state.plate].hex;
+  const legHex = CONFIG.legColours[state.leg].hex;
+  const hole = CONFIG.bowlSizes[state.size].cm;
+  const W = g.size, bar = 1.3, lt = 1.6, inset = 0.8;
+  let s = "";
+
+  // ground shadow
+  const c1 = P(W/2, 0, D/2);
+  s += `<ellipse cx="${c1[0]}" cy="${c1[1]+4}" rx="${W*K*0.68}" ry="${D*K*0.26}" fill="#3b1a1a" opacity=".10"/>`;
+
+  // leg frame (side plane at x) as outer path minus inner hole
+  const topAt = z => legH + z*Math.tan(tilt);
+  function frame(x, col){
+    const o = [[x,0,inset],[x,topAt(inset),inset],[x,topAt(D-inset),D-inset],[x,0,D-inset]];
+    const i = [[x,bar,inset+bar],[x,topAt(inset+bar)-bar,inset+bar],[x,topAt(D-inset-bar)-bar,D-inset-bar],[x,bar,D-inset-bar]];
+    return `<path d="${pathD(o.map(p=>P(...p)))} ${pathD(i.map(p=>P(...p)))}" fill="${col}" fill-rule="evenodd" stroke="#3b1a1a" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  function legPosts(x0){ // front face of the front post + bottom bar top, to give thickness
+    const x1 = x0 + lt;
+    let r = "";
+    r += poly([P(x0,0,inset),P(x1,0,inset),P(x1,topAt(inset),inset),P(x0,topAt(inset),inset)], legHex);
+    return r;
+  }
+  // far (right) frame first, then near (left)
+  s += frame(inset + W - 2*inset, shade(legHex,-.12));
+  s += frame(inset + W - 2*inset - lt, legHex);
+  s += legPosts(W - inset - lt);
+  s += frame(inset + lt, shade(legHex,-.12));
+  s += frame(inset, legHex);
+  s += legPosts(inset);
+
+  // plate: top face, front edge, right edge
+  const yT = z => H + z*Math.tan(tilt);
+  const top = [P(0,yT(0),0), P(W,yT(0),0), P(W,yT(D),D), P(0,yT(D),D)];
+  const front = [P(0,yT(0),0), P(W,yT(0),0), P(W,yT(0)-g.thick,0), P(0,yT(0)-g.thick,0)];
+  const right = [P(W,yT(0),0), P(W,yT(D),D), P(W,yT(D)-g.thick,D), P(W,yT(0)-g.thick,0)];
+  s += poly(right, shade(bowlHex,-.25));
+  s += poly(top, bowlHex);
+  s += poly(front, shade(bowlHex,-.15));
+
+  // hole: circle on the tilted plane (s = distance along slope)
+  const sc = g.size*0.47, r = hole/2, hp = [];
+  for (let t = 0; t < 64; t++){
+    const a = t/64*Math.PI*2, x = W/2 + r*Math.cos(a), sl = sc + r*Math.sin(a);
+    hp.push(P(x, H + sl*Math.sin(tilt), sl*Math.cos(tilt)));
+  }
+  s += `<path d="${pathD(hp)}" fill="#3b1a1a" opacity=".55" stroke="#3b1a1a" stroke-width="1.6"/>`;
+  // hole size label
+  const hl = P(W/2 - r, H + sc*Math.sin(tilt), sc*Math.cos(tilt)), hr = P(W/2 + r, H + sc*Math.sin(tilt), sc*Math.cos(tilt));
+  s += `<line x1="${hl[0]}" y1="${hl[1]}" x2="${hr[0]}" y2="${hr[1]}" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s += `<text x="${(hl[0]+hr[0])/2}" y="${hl[1]-8}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#fff">${CONFIG.bowlSizes[state.size].custom ? "custom" : hole+"cm"}</text>`;
+
+  // backboard at the back edge
+  const yb = yT(D), bb = g.backboard, bz0 = D - g.thick, bz1 = D, rr = 1.2;
+  const bbFront = [P(0,yb,bz0), P(W,yb,bz0), P(W,yb+bb-rr,bz0), P(W-rr*0.3,yb+bb-rr*0.3,bz0), P(W-rr,yb+bb,bz0), P(rr,yb+bb,bz0), P(rr*0.3,yb+bb-rr*0.3,bz0), P(0,yb+bb-rr,bz0)];
+  const bbTop = [P(rr,yb+bb,bz0), P(W-rr,yb+bb,bz0), P(W-rr,yb+bb,bz1), P(rr,yb+bb,bz1)];
+  const bbSide = [P(W,yb,bz0), P(W,yb,bz1), P(W,yb+bb-rr,bz1), P(W,yb+bb-rr,bz0)];
+  s += poly(bbSide, shade(npHex,-.25));
+  s += poly(bbTop, shade(npHex,.12));
+  s += poly(bbFront, shade(npHex,-.06));
+
+  // name plate on the backboard
+  const np = CONFIG.namePlate, nx0 = (W-np.w)/2, ny0 = yb + (bb-np.h)/2;
+  const a = P(nx0, ny0+np.h, bz0-0.05), b = P(nx0+np.w, ny0, bz0-0.05);
+  const npW = b[0]-a[0], npH = b[1]-a[1];
+  s += `<rect x="${a[0]}" y="${a[1]}" width="${npW}" height="${npH}" rx="${npH*0.35}" fill="#ffffff" stroke="#3b1a1a" stroke-width="1.6"/>`;
+  const f = CONFIG.fonts[state.font];
+  const name = state.name.trim() || "Your pet";
+  s += `<text id="npText" x="${a[0]+npW/2}" y="${a[1]+npH/2}" text-anchor="middle" dominant-baseline="central" font-family="${f.css.replace(/"/g,"")}" font-size="${npH*0.72}" fill="#151515">${esc(name)}</text>`;
+
+  // height dimension at the front-left
+  const f0 = P(-1.6, 0, 0), f1 = P(-1.6, H, 0);
+  s += `<line x1="${f0[0]}" y1="${f0[1]}" x2="${f1[0]}" y2="${f1[1]}" stroke="#5a2323" stroke-width="2"/>`;
+  s += `<line x1="${f0[0]-6}" y1="${f0[1]}" x2="${f0[0]+6}" y2="${f0[1]}" stroke="#5a2323" stroke-width="2"/>`;
+  s += `<line x1="${f1[0]-6}" y1="${f1[1]}" x2="${f1[0]+6}" y2="${f1[1]}" stroke="#5a2323" stroke-width="2"/>`;
+  const hLabel = CONFIG.heights[state.height].custom ? "custom" : H+"cm";
+  s += `<text x="${f0[0]-10}" y="${(f0[1]+f1[1])/2}" text-anchor="end" dominant-baseline="central" font-family="Nunito" font-weight="800" font-size="16" fill="#5a2323">${hLabel}</text>`;
+  s += `<text x="${P(W,yT(D),D)[0]-10}" y="${P(W,yT(D)+bb,D)[1]-14}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="14" fill="#5a2323">15° tilt</text>`;
+
+  const svg = document.getElementById("art");
+  svg.innerHTML = s;
+  // shrink long names to fit the plate
+  const t = document.getElementById("npText");
+  try { const bw = t.getBBox().width, max = npW*0.86; if (bw > max) t.setAttribute("font-size", (npH*0.72*max/bw).toFixed(1)); } catch(e){}
+}
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------- controls ---------- */
+function buildSwatches(el, list, key){
+  el.innerHTML = list.map((c,i)=>`<button class="sw" data-i="${i}" aria-pressed="false" type="button"><i style="background:${c.hex}"></i><small>${c.label||c.name}</small></button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; state[key] = +b.dataset.i; update(); };
+}
+function buildPills(el, list, key, isFont){
+  el.innerHTML = list.map((o,i)=>`<button class="pill${isFont?" font":""}" data-i="${i}" aria-pressed="false" type="button" ${isFont?`style="font-family:${o.css}"`:""}>${o.label||o.name}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; state[key] = +b.dataset.i; update(); };
+}
+function mark(el, i){ el.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed", j===i)); }
+
+const $ = id => document.getElementById(id);
+function needsInstagram(){ return CONFIG.bowlSizes[state.size].custom || CONFIG.heights[state.height].custom; }
+
+function picks(){
+  return [
+    ["Name", state.name.trim()],
+    ["Font", CONFIG.fonts[state.font].name],
+    ["Name Plate Colour", CONFIG.fruitColours[state.plate].name],
+    ["Bowl Plate Colour", CONFIG.fruitColours[state.bowl].name],
+    ["Bowl Size", CONFIG.bowlSizes[state.size].name],
+    ["Leg Height", CONFIG.heights[state.height].name],
+    ["Leg Colour", CONFIG.legColours[state.leg].name],
+    ["Contact us first?", needsInstagram() ? "Already reached out on instagram" : "No Need"],
+  ];
+}
+
+function update(){
+  for (const k of Object.keys(state)) if (typeof state[k] === "number") {
+    const lists = {font:CONFIG.fonts, plate:CONFIG.fruitColours, bowl:CONFIG.fruitColours, leg:CONFIG.legColours, size:CONFIG.bowlSizes, height:CONFIG.heights};
+    state[k] = Math.min(state[k], lists[k].length-1);
+  }
+  mark($("fonts"), state.font); mark($("plateColours"), state.plate); mark($("bowlColours"), state.bowl);
+  mark($("legColours"), state.leg); mark($("bowlSizes"), state.size); mark($("heights"), state.height);
+  $("customNote").classList.toggle("show", !!needsInstagram());
+  $("chips").innerHTML = [
+    CONFIG.fruitColours[state.bowl].label || CONFIG.fruitColours[state.bowl].name,
+    (CONFIG.fruitColours[state.plate].label || CONFIG.fruitColours[state.plate].name) + " name plate",
+    CONFIG.legColours[state.leg].name + " legs",
+    CONFIG.bowlSizes[state.size].label || CONFIG.bowlSizes[state.size].name + " bowl",
+    (CONFIG.heights[state.height].label) + (CONFIG.heights[state.height].custom ? "" : " tall"),
+  ].map(t=>`<span>${esc(t)}</span>`).join("");
+  draw(); saveHash();
+  if (window.uppies3d) window.uppies3d.update(state);
+}
+
+function init(){
+  loadHash();
+  $("maxLen").textContent = CONFIG.maxNameLength;
+  $("petName").maxLength = CONFIG.maxNameLength;
+  $("petName").value = state.name;
+  $("petName").oninput = e => { state.name = e.target.value; update(); };
+  buildPills($("fonts"), CONFIG.fonts, "font", true);
+  buildSwatches($("plateColours"), CONFIG.fruitColours, "plate");
+  buildSwatches($("bowlColours"), CONFIG.fruitColours, "bowl");
+  buildSwatches($("legColours"), CONFIG.legColours, "leg");
+  buildPills($("bowlSizes"), CONFIG.bowlSizes, "size");
+  buildPills($("heights"), CONFIG.heights, "height");
+  $("price").innerHTML = `${CONFIG.currency} ${CONFIG.price.toFixed(2)}<s>${CONFIG.currency} ${CONFIG.priceBefore.toFixed(2)}</s>`;
+  $("goShop").href = CONFIG.productUrl;
+
+  $("orderBtn").onclick = () => {
+    if (!state.name.trim()) { $("petName").focus(); $("petName").placeholder = "Add a name first!"; return; }
+    $("summary").innerHTML = picks().map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+    $("orderDlg").showModal();
+  };
+  $("closeDlg").onclick = () => $("orderDlg").close();
+  $("copyBtn").onclick = async () => {
+    const txt = "My UPPIES design\n" + picks().map(([k,v])=>`${k}: ${v}`).join("\n") + "\n" + location.href;
+    try { await navigator.clipboard.writeText(txt); $("copyBtn").textContent = "Copied!"; }
+    catch(e){ $("copyBtn").textContent = "Copy failed"; }
+    setTimeout(()=>$("copyBtn").textContent = "Copy my picks", 1800);
+  };
+  update();
+  // re-measure the name once web fonts have loaded
+  if (document.fonts) document.fonts.ready.then(draw);
+}
+init();
+
+/* 3D viewer hook-up, with the flat drawing as a fallback */
+(function(){
+  const has3d = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch(e){ return false; } })();
+  const fallback = () => { if (window.uppies3d) return; $("viewer3d").classList.add("off"); $("art").hidden = false; };
+  if (!has3d) return fallback();
+  window.addEventListener("uppies3d-ready", () => { $("viewbar").hidden = false; window.uppies3d.update(state); });
+  $("resetView").onclick = () => window.uppies3d && window.uppies3d.resetView();
+  $("bowlToggle").onchange = e => window.uppies3d && window.uppies3d.toggleBowl(e.target.checked);
+  $("sizeToggle").onchange = e => window.uppies3d && window.uppies3d.toggleSizes(e.target.checked);
+  setTimeout(fallback, 8000);
+})();
+
+/* When shown inside the shop (iframe in a HitPay "Embed Code" section),
+   tell the shop page how tall we are so there is no inner scrollbar. */
+if (window.parent !== window) {
+  const send = () => parent.postMessage({ uppiesHeight: document.documentElement.scrollHeight }, "*");
+  new ResizeObserver(send).observe(document.body); window.addEventListener("load", send);
+}
+</script>
+</body>
+</html>
