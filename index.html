@@ -417,7 +417,7 @@ init();
 /* 3D viewer hook-up, with the flat drawing as a fallback */
 (function(){
   const has3d = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch(e){ return false; } })();
-  const fallback = () => { if (window.uppies3d) return; $("viewer3d").classList.add("off"); $("art").hidden = false; };
+  const fallback = () => { if (window.uppies3d) return; $("viewer3d").classList.add("off"); $("art").removeAttribute("hidden"); };
   if (!has3d) return fallback();
   window.addEventListener("uppies3d-ready", () => { $("viewbar").hidden = false; window.uppies3d.update(state); });
   $("resetView").onclick = () => window.uppies3d && window.uppies3d.resetView();
