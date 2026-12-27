@@ -130,6 +130,10 @@
         <h2><span class="n">6</span>Bowl size</h2>
         <div class="pills" id="bowlSizes"></div>
         <p class="hint">This is the hole size: measure across your bowl just under its rim.</p>
+        <div class="note" id="customNoteSize">
+          Need a size we don't list? Please DM us on Instagram <a href="https://www.instagram.com/melbry.co/" target="_blank" rel="noopener">@melbry.co</a> before ordering, and we'll sort it out with you.
+          Unsure? The <a href="https://melbry.co/product/uppies-measuring-tool" target="_blank" rel="noopener">Measuring ToolKit</a> helps you get it exact.
+        </div>
       </section>
 
       <section class="step">
@@ -373,7 +377,8 @@ function update(){
   }
   mark($("fonts"), state.font); mark($("plateColours"), state.plate); mark($("bowlColours"), state.bowl);
   mark($("legColours"), state.leg); mark($("bowlSizes"), state.size); mark($("heights"), state.height);
-  $("customNote").classList.toggle("show", !!needsInstagram());
+  $("customNoteSize").classList.toggle("show", !!CONFIG.bowlSizes[state.size].custom);
+  $("customNote").classList.toggle("show", !!CONFIG.heights[state.height].custom);
   $("chips").innerHTML = [
     CONFIG.fruitColours[state.bowl].label || CONFIG.fruitColours[state.bowl].name,
     (CONFIG.fruitColours[state.plate].label || CONFIG.fruitColours[state.plate].name) + " name plate",
