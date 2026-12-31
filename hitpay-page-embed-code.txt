@@ -1,0 +1,112 @@
+<iframe id="uppies-page" src="https://uppies.melbry.co/?shop" title="Design your UPPIES" allow="clipboard-write" style="display:block;width:100%;height:calc(100vh - 88px);border:0;padding:0!important;border-radius:0!important;background:#ffd699"></iframe>
+<div id="uppies-box" role="dialog" aria-label="Your UPPIES" style="display:none;position:fixed;z-index:3000;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;padding:22px 20px;border:3px solid #5a2323;border-radius:20px;background:#fff7ea;color:#5a2323;text-align:center;box-shadow:0 8px 30px rgba(90,35,35,.35);max-height:80vh;overflow:auto">
+<div id="uppies-status" role="status" style="font-size:18px;line-height:1.5;font-weight:700;overflow-wrap:anywhere"></div>
+<button id="uppies-close" type="button" style="margin-top:10px;padding:10px 16px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">Keep designing</button>
+</div>
+<script>
+/* MelBry.co: shows the UPPIES page here and adds the finished UPPIES to the cart. */
+(function () {
+  var PRODUCT = "a2b69c9d-6538-41d7-9c60-a577b9b0e3b2";   // UPPIES - Elevated Tilted Pet Bowl Stand
+  var PRODUCT_PAGE = "/product/uppies-pet-bowl-stand";
+  var busy = false;
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function say(text) {
+    var box = document.getElementById("uppies-status");
+    if (box) { box.textContent = text; document.getElementById("uppies-box").style.display = "block"; }
+    return box;
+  }
+  function showCart(id) {   // a normal link, as HitPay doesn't let embed code move the customer to another page
+    var box = say("Your UPPIES is in the cart!"), link = document.createElement("a");
+    if (!box) return;
+    link.href = "/cart/" + id;
+    link.textContent = "View cart";
+    link.style.cssText = "display:block;margin:14px 0 0;padding:13px 30px;border-radius:99px;background:#5a2323;color:#fff6e6;font-weight:700;text-decoration:none";
+    box.append(link);
+  }
+  function offerList(sel) {   // if adding fails, the customer can still pick the same options on the product page
+    var box = say("We couldn't add your UPPIES by itself. Please pick these on the UPPIES page:");
+    if (!box) return;
+    var list = document.createElement("ul"), link = document.createElement("a");
+    list.style.cssText = "text-align:left;font-size:15px;margin:10px 0;padding-left:20px";
+    Object.keys(sel).forEach(function (k) {
+      var li = document.createElement("li");
+      li.textContent = (k.length > 30 ? "Contacted us on Instagram" : k) + ": " + sel[k];
+      list.append(li);
+    });
+    link.href = PRODUCT_PAGE;
+    link.target = "_blank";
+    link.textContent = "Open the UPPIES page in a new tab";
+    link.style.textDecoration = "underline";
+    box.append(list, link);
+  }
+  async function shopStores() {
+    for (var i = 0; i < 60; i++) {
+      var app = document.querySelector("#__nuxt"), vue = app && app.__vue_app__;
+      var stores = vue && vue.config.globalProperties.$pinia && vue.config.globalProperties.$pinia._s;
+      if (stores && stores.get("product") && stores.get("cart") && document.getElementById("uppies-status")) return stores;
+      await wait(250);
+    }
+    throw new Error("The shop didn't load");
+  }
+  async function add(sel) {
+    if (busy || !sel || typeof sel !== "object") return;
+    busy = true;
+    try {
+      var stores = await shopStores(), shop = stores.get("product"), cart = stores.get("cart");
+      say("Adding your UPPIES to the cart…");
+      var product = await shop.getProduct(PRODUCT);
+      var addOns = product.product_add_ons.map(function (a) {
+        var want = sel[a.name], pick;
+        if (typeof want !== "string" || !want.trim()) throw new Error("Missing " + a.name);
+        if (a.option_type === "text") pick = { option_price: a.option_values[0].option_price, option_value: want.trim().slice(0, 30) };
+        else pick = a.option_values.filter(function (v) { return v.option_value === want; })[0];   // only the shop's own choices
+        if (!pick) throw new Error("No choice " + want + " for " + a.name);
+        return { id: a.id, name: a.name, option_values: [{ option_price: pick.option_price, option_value: pick.option_value }] };
+      });
+      shop.initProductSelection(PRODUCT, product);
+      shop.setQuantity(PRODUCT, 1);
+      shop.setSelectedAddons(PRODUCT, addOns);
+      var done = await shop.handleAddToCart(PRODUCT, false);
+      if (!done || !done.success) throw new Error(done && done.error);
+      showCart(cart.cartId);
+    } catch (e) {
+      console.warn("UPPIES add to cart:", e);
+      offerList(sel);
+    }
+    busy = false;
+  }
+  function fit() {   // fills the screen under the shop's menu, edge to edge
+    var page = document.getElementById("uppies-page"), menu = document.querySelector("header"), space = menu ? menu.offsetHeight : 0;
+    if (!page) return;
+    var title = document.querySelector('[data-sid="PageTitle"]');
+    if (title) title.style.display = "none";   // the UPPIES page has its own heading
+    for (var el = page.parentElement; el && el.tagName !== "MAIN"; el = el.parentElement) {
+      el.style.overflow = "visible"; el.style.maxWidth = "none"; el.style.padding = "0"; el.style.margin = "0";
+    }
+    page.style.height = "calc(100vh - " + space + "px)";
+    if (window.CSS && CSS.supports("height", "100dvh")) page.style.height = "calc(100dvh - " + space + "px)";
+    page.style.scrollMarginTop = space + "px";
+  }
+  function fromLink() {   // the UPPIES page opened by itself comes here with #uppies=PICKS
+    var found = location.hash.match(/^#uppies=(.+)$/), sel;
+    if (!found) return;
+    try { sel = JSON.parse(decodeURIComponent(found[1])); } catch (e) { return; }
+    history.replaceState(history.state, "", location.pathname + location.search);   // a refresh must not add it twice
+    add(sel);
+  }
+  function hear(e) {
+    var page = document.getElementById("uppies-page");
+    if (e.origin !== "https://uppies.melbry.co" || !page || e.source !== page.contentWindow || !e.data) return;
+    if (e.data.uppies) add(e.data.uppies);
+    if (e.data.uppiesFill) page.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (window.uppiesHear) window.removeEventListener("message", window.uppiesHear);
+  window.uppiesHear = hear;
+  window.addEventListener("message", hear);
+  window.addEventListener("resize", fit);
+  document.getElementById("uppies-close").onclick = function () { document.getElementById("uppies-box").style.display = "none"; };
+  fit();
+  fromLink();
+})();
+</script>
