@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design your UPPIES | MelBry.co</title>
+<title>UPPIES: a tilted, raised bowl stand made for your pet | MelBry.co</title>
 <meta name="claude:search" content="A product customiser for the UPPIES tilted, elevated pet bowl stand. Shoppers type a pet name, pick a font, fruit-named colours, bowl size and height, and spin a live 3D model of the stand. Warm peach page with chunky cartoon lettering, like a build-your-own product configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,10 +62,64 @@
   .note{background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;margin-top:10px;display:none}
   .note.show{display:block}
   .note a{color:var(--ink);font-weight:800}
-  .buy{background:var(--ink);color:#fff;border-radius:20px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
-  .price{font-family:"Lilita One",sans-serif;font-size:28px}
-  .price s{opacity:.6;font-size:18px;margin-left:6px}
+  .buy{background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px}
+  .buy h2{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;margin:0 0 6px}
   .cta{cursor:pointer;background:var(--accent);color:var(--ink);border:3px solid #fff;border-radius:99px;padding:12px 22px;font:inherit;font-weight:800;font-size:17px}
+  #cart{width:100%;min-height:54px;font-size:19px}
+  #sum{margin:6px 0 14px}
+  #sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}
+  #sum dt{opacity:.8}
+  #sum dd{margin:0;font-weight:800;text-align:right}
+  #sum .total{margin-top:6px;padding-top:10px;border-top:2px solid rgb(255 255 255/.35);font-size:22px}
+  #sum .total dt{opacity:1;font-weight:800}
+  .cartMsg{margin:10px 0 0;font-weight:800;color:#ffd699}
+  .cartMsg:empty{display:none}
+  .cartMsg a{color:#fff}
+  .buy .small{font-size:13px;margin:10px 0 0;opacity:.9}
+  .buy summary{cursor:pointer;font-weight:800;padding:8px 0 0;font-size:14px}
+  .buy .btn2{margin-top:8px}
+  .ig .tog{font-weight:800;align-items:flex-start}
+  .ig a{color:var(--ink);font-weight:800}
+  .next ol{margin:0;padding-left:22px}.next li{padding:3px 0}
+  html{scroll-behavior:smooth}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .top .toplogo{width:150px;margin:0}
+  .top nav{display:flex;gap:8px 20px}
+  .top nav a{font-weight:800;text-decoration:none;padding:10px 0;color:inherit}
+  .inShop .top{display:none}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
+  .intro h1{text-align:left;font-size:clamp(48px,7vw,76px)}
+  .intro .sub{text-align:left;margin:8px 0 0}
+  #slides{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:3px solid var(--ink);border-radius:24px;background:#fff0d9}
+  #slides::-webkit-scrollbar{display:none}
+  #slides li{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column}
+  #slides img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  #slides p{flex:1;margin:0;padding:10px 16px;background:var(--card);font-weight:800;border-top:3px solid var(--ink)}
+  .thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+  .thumbs button{padding:0;border:3px solid transparent;border-radius:14px;background:none;cursor:pointer;overflow:hidden}
+  .thumbs button[aria-pressed=true]{border-color:var(--ink)}
+  .thumbs img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  .about p{margin:12px 0;font-size:18px;max-width:42ch}
+  .about .from{font-family:"Lilita One",sans-serif;font-size:32px;margin:14px 0 0}
+  .about .from s{opacity:.55;font-size:20px;margin-left:6px}
+  .facts{list-style:none;margin:18px 0 22px;padding:0;max-width:46ch}
+  .facts li{padding:9px 0;border-top:2px solid rgb(90 35 35/.18)}
+  .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ink);color:#fff}
+  .big{font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,44px);margin:56px 0 18px;text-align:center;scroll-margin-top:12px}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border-top:2px solid rgb(90 35 35/.25)}
+  .faq summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 0}
+  .faq p{margin:0 0 16px;max-width:62ch}
+  .faq a{color:var(--ink);font-weight:800}
+  #bar{display:none}
+  @media(max-width:820px){
+    .intro{grid-template-columns:minmax(0,1fr)}
+    .top .toplogo{width:124px}
+    .big{margin-top:40px}
+    #bar:not([hidden]){position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:3px solid var(--ink)}
+    #barPrice{font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px}
+    #barCart{min-width:55%;background:var(--ink);color:#fff;border-color:var(--ink)}
+  }
   .ph{background:#ffef9e;border-radius:6px;padding:0 4px;font-size:12px;font-weight:800}
   dialog{border:3px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);max-width:460px;width:calc(100% - 24px);padding:20px}
   dialog::backdrop{background:rgba(90,35,35,.45)}
@@ -78,14 +132,34 @@
   .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .btn2{cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;text-decoration:none}
   .btn2.primary{background:var(--accent)}
-  footer{margin-top:18px;font-size:13px;text-align:center;opacity:.8}
+  footer{margin-top:44px;font-size:13px;text-align:center;opacity:.8}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img class="toplogo" src="logo-top.png" alt="MelBry.co" width="300">
-  <h1>Design your UPPIES</h1>
-  <p class="sub">Tilted · Elevated · Customisable. Built to fit your pet, not the other way around!</p>
+  <header class="top"><a href="https://melbry.co" target="_top" aria-label="MelBry.co home"><img class="toplogo" src="logo-top.png" alt="MelBry.co" width="300"></a>
+    <nav><a href="https://melbry.co/shop" target="_top">Shop</a><a href="https://www.instagram.com/melbry.co/" target="_blank" rel="noopener">Instagram</a></nav></header>
+  <section class="intro">
+    <div class="photos" role="region" aria-label="Photos of UPPIES">
+      <ul id="slides" tabindex="0"><li><img src="img/p1.jpg" alt="White cat beside a green Uppies with a green bowl and a Melon name plate" width="900" height="900"><p>Built for your pet</p></li><li><img src="img/p2.jpg" alt="A green and an orange Uppies side by side" width="900" height="900" loading=lazy><p>Elevated, tilted, customisable</p></li><li><img src="img/p3.jpg" alt="Three Uppies in orange, pink and green" width="900" height="900" loading=lazy><p>Three parts that clip together, so you can swap any of them later</p></li><li><img src="img/p4.jpg" alt="Four name plates in Blueberry, Strawberry, Cantaloupe and Honeydew, each in a different font" width="900" height="900" loading=lazy><p>Your pet's name, in 4 colours and 4 fonts</p></li><li><img src="img/p5.jpg" alt="Bowl plates in four colours with round holes" width="900" height="900" loading=lazy><p>Bowl plates in 4 colours, for 11 to 14cm bowls</p></li><li><img src="img/p6.jpg" alt="Leg frames in Pure White, Off White and Latte Brown" width="900" height="900" loading=lazy><p>Legs in 3 colours and 4 heights</p></li><li><img src="img/p7.jpg" alt="Uppies with its measurements marked" width="900" height="900" loading=lazy><p>19 x 19cm plate, 4cm backboard</p></li></ul>
+      <div class="thumbs" id="thumbs"><button type="button" aria-label="Photo 1: Built for your pet"><img src="img/p1.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 2: Elevated, tilted, customisable"><img src="img/p2.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 3: Three parts that clip together, so you can swap any of them later"><img src="img/p3.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 4: Your pet's name, in 4 colours and 4 fonts"><img src="img/p4.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 5: Bowl plates in 4 colours, for 11 to 14cm bowls"><img src="img/p5.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 6: Legs in 3 colours and 4 heights"><img src="img/p6.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Photo 7: 19 x 19cm plate, 4cm backboard"><img src="img/p7.jpg" alt="" loading="lazy"></button></div>
+    </div>
+    <div class="about">
+      <h1>UPPIES</h1>
+      <p class="sub">Tilted · Elevated · Customisable</p>
+      <p class="from" id="fromPrice"></p>
+      <p>A raised, tilted bowl stand built to fit your pet, not the other way around. Use the bowl you already love, and choose the height, colours and their name.</p>
+      <ul class="facts">
+        <li><b>Everything included:</b> name, font, colours, bowl size and height are all in the price.</li>
+        <li><b>Tilted 15°</b> for comfier eating.</li>
+        <li><b>Fits bowls</b> 11 to 14cm across, and stands 8 to 14cm tall.</li>
+        <li><b>Three parts</b> clip together. When your kitten grows, just get new legs.</li>
+        <li><b>Delivery</b> in Singapore is SGD 2.90 per order.</li>
+      </ul>
+      <a class="go" href="#design">Design your UPPIES</a>
+    </div>
+  </section>
+  <h2 class="big" id="design">Design your UPPIES</h2>
 
   <div class="grid">
     <div class="stage">
@@ -146,27 +220,40 @@
         </div>
       </section>
 
-      <div class="buy">
-        <div class="price" id="price"></div>
-        <button class="cta" id="orderBtn">Order my UPPIES</button>
-      </div>
+      <section class="step ig" id="igStep" hidden>
+        <h2><span class="n">!</span>Custom size</h2>
+        <label class="tog"><input type="checkbox" id="igDone"> I've messaged MelBry.co on Instagram about my size</label>
+        <p class="hint">We make custom sizes once we've agreed them with you, so please <a href="https://www.instagram.com/melbry.co/" target="_blank" rel="noopener">message us</a> first.</p>
+      </section>
+
+      <section class="buy" id="order">
+        <h2>Your order</h2>
+        <dl id="sum"></dl>
+        <button class="cta" id="cart" type="button">Add to cart</button>
+        <p class="cartMsg" id="cartMsg" role="status"></p>
+        <p class="small">Delivery is added at checkout. Your choices go into the cart with your UPPIES.</p>
+        <details><summary>Save or share this design</summary>
+          <p class="small">Your design is kept in this page's link.</p>
+          <button class="btn2 small" id="copyBtn" type="button">Copy my picks</button>
+        </details>
+      </section>
+
+      <section class="step next">
+        <h2>What happens next</h2>
+        <ol>
+          <li>We message you to confirm your design.</li>
+          <li>We make your UPPIES in 7 to 14 days.</li>
+          <li>It reaches you 1 to 3 days after we send it out.</li>
+        </ol>
+      </section>
     </div>
   </div>
 
+  <section class="faq"><h2 class="big">Questions</h2><details><summary>Which bowl size do I pick?</summary><p>Measure straight across your bowl, just under its rim. That's the hole size, so pick the size closest to it.</p></details><details><summary>Which height is right for my pet?</summary><p>Pick a height where your pet can eat without bending down much. Because the legs are separate, you can get taller ones later as they grow.</p></details><details><summary>Unsure about the measurements?</summary><p>Our <a href="https://melbry.co/product/uppies-measuring-tool" target="_top">Measuring ToolKit</a> (SGD 5) has rings and a ruler to check your bowl and your pet.</p></details><details><summary>My bowl or pet needs a different size.</summary><p><a href="https://www.instagram.com/melbry.co/" target="_blank" rel="noopener">Message us on Instagram</a> before you order, and we will tell you what we can do.</p></details><details><summary>Can I buy parts separately?</summary><p>Yes. Legs, bowl plates and name plates are sold on their own in our <a href="https://melbry.co/shop" target="_top">shop</a>.</p></details><details><summary>Do you ship outside Singapore?</summary><p>Not at the moment.</p></details></section>
   <footer>3D printed to order in Singapore by MelBry.co · Colours on screen are approximate.<br>© 2026 MelBry.co. All designs and artwork on this page belong to MelBry.co. Please don't copy or reproduce them.</footer>
 </div>
+<div id="bar" hidden><b id="barPrice"></b><button class="cta" id="barCart" type="button">Add to cart</button></div>
 
-<dialog id="orderDlg">
-  <h3>Your UPPIES is ready!</h3>
-  <p style="margin:0">The shop page opens in a new tab, so this list stays here. Pick these exact options there, then add to cart:</p>
-  <table id="summary"></table>
-  <div class="row">
-    <a class="btn2 primary" id="goShop" target="_blank" rel="noopener">Open the UPPIES page in a new tab</a>
-    <button class="btn2" id="copyBtn">Copy my picks</button>
-    <button class="btn2" id="closeDlg">Keep designing</button>
-  </div>
-  <p class="hint">Your design is also saved in this page's link, so you can share it or come back to it.</p>
-</dialog>
 
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
@@ -182,6 +269,8 @@
    ====================================================================== */
 const CONFIG = window.UPPIES_CONFIG = {
   productUrl: "https://melbry.co/product/uppies-pet-bowl-stand",
+  shopPage: "",            // the HitPay page that shows this designer, e.g. "https://melbry.co/uppies-make-your-own". Empty: Add to cart opens the product page with a list of picks
+  shopOrigin: "https://melbry.co",
   price: 45, priceBefore: 55, currency: "SGD",
   maxNameLength: 12,                         // PLACEHOLDER
   fonts: [                                   // HitPay "Font"
@@ -366,8 +455,27 @@ function picks(){
     ["Bowl Size", CONFIG.bowlSizes[state.size].name],
     ["Leg Height", CONFIG.heights[state.height].name],
     ["Leg Colour", CONFIG.legColours[state.leg].name],
-    ["Contact us first?", needsInstagram() ? "Already reached out on instagram" : "No Need"],
+    [CONFIG.instagramQuestion, needsInstagram() ? "Already reached out on instagram" : "No Need"],
   ];
+}
+
+/* Add to cart. Inside the HitPay page, that page adds it (see hitpay-page-embed-code.txt).
+   On its own, this page sends the picks to that HitPay page in the link. */
+const inShop = /[?&]shop\b/.test(location.search) && parent !== window;
+function selection(){ const o = {}; for (const [k, v] of picks()) o[k] = v; return o; }
+function addToCart(){
+  const msg = $("cartMsg");
+  if (!state.name.trim()) { msg.textContent = "Type your pet's name first."; $("petName").focus(); return; }
+  if (needsInstagram() && !$("igDone").checked) { msg.textContent = "Please message us on Instagram about your size first, then tick the box."; $("igStep").scrollIntoView({block:"center"}); return; }
+  msg.textContent = "";
+  const sel = selection();
+  if (inShop) { parent.postMessage({ uppies: sel }, CONFIG.shopOrigin); return; }
+  if (CONFIG.shopPage) { top.location.href = CONFIG.shopPage + "#uppies=" + encodeURIComponent(JSON.stringify(sel)); return; }
+  msg.innerHTML = "";
+  const t = document.createElement("span");
+  t.textContent = "Pick these on the shop page: " + picks().map(([k,v]) => `${k}: ${v}`).join(" · ") + ". ";
+  const a = document.createElement("a"); a.href = CONFIG.productUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the UPPIES shop page";
+  msg.append(t, a);
 }
 
 function update(){
@@ -379,6 +487,11 @@ function update(){
   mark($("legColours"), state.leg); mark($("bowlSizes"), state.size); mark($("heights"), state.height);
   $("customNoteSize").classList.toggle("show", !!CONFIG.bowlSizes[state.size].custom);
   $("customNote").classList.toggle("show", !!CONFIG.heights[state.height].custom);
+  $("igStep").hidden = !needsInstagram();
+  const fruit = i => CONFIG.fruitColours[i].label || CONFIG.fruitColours[i].name, hh = CONFIG.heights[state.height];
+  $("sum").innerHTML = [["Name", state.name.trim() || "(add a name)"], ["Font", CONFIG.fonts[state.font].name], ["Name plate", fruit(state.plate)], ["Bowl plate", fruit(state.bowl)],
+    ["Bowl size", CONFIG.bowlSizes[state.size].label || CONFIG.bowlSizes[state.size].name], ["Height", hh.custom ? hh.label : `${hh.cm}cm (${hh.cm - 1}cm legs)`], ["Legs", CONFIG.legColours[state.leg].name]]
+    .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `<div class="total"><dt>Total</dt><dd>${CONFIG.currency} ${CONFIG.price}</dd></div>`;
   $("chips").innerHTML = [
     CONFIG.fruitColours[state.bowl].label || CONFIG.fruitColours[state.bowl].name,
     (CONFIG.fruitColours[state.plate].label || CONFIG.fruitColours[state.plate].name) + " name plate",
@@ -402,17 +515,13 @@ function init(){
   buildSwatches($("legColours"), CONFIG.legColours, "leg");
   buildPills($("bowlSizes"), CONFIG.bowlSizes, "size");
   buildPills($("heights"), CONFIG.heights, "height");
-  $("price").innerHTML = `${CONFIG.currency} ${CONFIG.price.toFixed(2)}<s>${CONFIG.currency} ${CONFIG.priceBefore.toFixed(2)}</s>`;
-  $("goShop").href = CONFIG.productUrl;
-
-  $("orderBtn").onclick = () => {
-    if (!state.name.trim()) { $("petName").focus(); $("petName").placeholder = "Add a name first!"; return; }
-    $("summary").innerHTML = picks().map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
-    $("orderDlg").showModal();
-  };
-  $("closeDlg").onclick = () => $("orderDlg").close();
+  $("fromPrice").innerHTML = `${CONFIG.currency} ${CONFIG.price}` + (CONFIG.priceBefore ? ` <s>${CONFIG.currency} ${CONFIG.priceBefore}</s>` : "");
+  $("barPrice").textContent = `${CONFIG.currency} ${CONFIG.price}`;
+  $("igDone").onchange = () => { $("cartMsg").textContent = ""; };
+  $("cart").onclick = addToCart;
+  $("barCart").onclick = () => $("cart").click();
   $("copyBtn").onclick = async () => {
-    const txt = "My UPPIES design\n" + picks().map(([k,v])=>`${k}: ${v}`).join("\n") + "\n" + location.href;
+    const txt = "My UPPIES design\n" + picks().map(([k,v])=>`${k}: ${v}`).join("\n") + "\n" + location.href.replace(/\?shop/, "");
     try { await navigator.clipboard.writeText(txt); $("copyBtn").textContent = "Copied!"; }
     catch(e){ $("copyBtn").textContent = "Copy failed"; }
     setTimeout(()=>$("copyBtn").textContent = "Copy my picks", 1800);
@@ -422,6 +531,30 @@ function init(){
   if (document.fonts) document.fonts.ready.then(draw);
 }
 init();
+
+/* Photos: swipe, or tap a small one */
+(function(){
+  const track = $("slides"), dots = [...$("thumbs").children];
+  const mark = () => { const n = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, i) => d.setAttribute("aria-pressed", i === n)); };
+  track.addEventListener("scroll", mark, { passive: true });
+  dots.forEach((d, i) => d.onclick = () => track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }));
+  mark();
+})();
+/* Phone bar with the price: shown while designing, until the real button is on screen */
+(function(){
+  const place = () => {
+    const top = document.querySelector(".grid").getBoundingClientRect().top, cart = $("cart").getBoundingClientRect().top;
+    $("bar").hidden = !(top < innerHeight * .5 && cart > innerHeight - 40);
+  };
+  addEventListener("scroll", place, { passive: true }); addEventListener("resize", place);
+  new ResizeObserver(place).observe(document.querySelector(".panel"));
+  place();
+})();
+if (inShop) {
+  document.documentElement.classList.add("inShop");
+  let last = 0;   // once they start scrolling in here, line this box up with the screen
+  addEventListener("scroll", () => { if (last < 8 && scrollY >= 8) parent.postMessage({ uppiesFill: true }, CONFIG.shopOrigin); last = scrollY; }, { passive: true });
+}
 
 /* 3D viewer hook-up, with the flat drawing as a fallback */
 (function(){
@@ -437,7 +570,7 @@ init();
 
 /* When shown inside the shop (iframe in a HitPay "Embed Code" section),
    tell the shop page how tall we are so there is no inner scrollbar. */
-if (window.parent !== window) {
+if (window.parent !== window && !inShop) {
   const send = () => parent.postMessage({ uppiesHeight: document.documentElement.scrollHeight }, "*");
   new ResizeObserver(send).observe(document.body); window.addEventListener("load", send);
 }
