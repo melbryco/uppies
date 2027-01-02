@@ -25,7 +25,6 @@
   .toplogo{display:block;width:min(300px,75%);height:auto;margin:0 auto 12px}
   h1{text-align:center}
   .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}.stage{position:static!important}}
   .stage{position:sticky;top:12px;background:var(--card);border-radius:24px;padding:12px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
   .stage svg{width:100%;height:auto;display:block}
   .stage svg[hidden]{display:none}
@@ -135,6 +134,17 @@
   .btn2{cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;text-decoration:none}
   .btn2.primary{background:var(--accent)}
   footer{margin-top:44px;font-size:13px;text-align:center;opacity:.8}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    /* phones: the preview stays pinned at the top while they choose, a bit shorter so the choices have room */
+    .stage{position:sticky;top:0;z-index:4;padding:8px;border-radius:0 0 20px 20px;box-shadow:0 5px 0 var(--ink);margin:0 -16px}
+    #viewer3d{aspect-ratio:auto;height:min(36vh,300px)}
+    .stage svg{max-height:36vh}
+    .chips{display:none}
+    .viewbar{gap:8px 12px;margin-top:6px;font-size:13px}
+    .spin-hint{bottom:6px}
+    .step input,.step button{scroll-margin:calc(36vh + 80px) 0 110px}
+  }
 </style>
 </head>
 <body>
