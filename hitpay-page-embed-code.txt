@@ -79,6 +79,13 @@
   function fit() {   // fills the screen under the shop's menu, edge to edge
     var page = document.getElementById("uppies-page"), menu = document.querySelector("header"), space = menu ? menu.offsetHeight : 0;
     if (!page) return;
+    if (!document.getElementById("uppies-menu-style")) {   // on phones the shop's menu scrolls away, on this page only
+      var css = document.createElement("style");
+      css.id = "uppies-menu-style";
+      css.textContent = "@media (max-width:767px){body:has(#uppies-page) header{position:relative!important}}";
+      document.head.append(css);
+    }
+    if (menu && getComputedStyle(menu).position !== "sticky") space = 0;   // the page then gets the whole screen
     var title = document.querySelector('[data-sid="PageTitle"]');
     if (title) title.style.display = "none";   // the UPPIES page has its own heading
     for (var el = page.parentElement; el && el.tagName !== "MAIN"; el = el.parentElement) {
